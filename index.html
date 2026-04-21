@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PII Sentinel v2.0</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+    <header>
+        <h1>PII Sentinel</h1>
+        <p>Local Privacy Scanner</p>
+    </header>
+
+    <main>
+        <div id="uploadZone" class="upload-zone">
+            <input type="file" id="fileInput" accept=".txt, .pdf" class="hidden-input">
+            <label for="fileInput" id="uploadLabel">
+                📁 Tap to Upload Document (.txt, .pdf)<br>
+                <small>or drag and drop here</small>
+            </label>
+        </div>
+
+        <div class="divider">OR</div>
+
+        <textarea id="textInput" placeholder="Paste text here to scan for PII..."></textarea>
+        
+        <button id="scanBtn">Scan Data</button>
+        
+        <div id="loading" class="hidden">Scanning document... please wait.</div>
+
+        <div id="results" class="hidden">
+            <h3>Detection Results:</h3>
+            <ul id="threatList"></ul>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>
+        // Set the worker source for pdf.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
